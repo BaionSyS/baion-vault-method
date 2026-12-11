@@ -2,7 +2,7 @@
 
 The roadmap records candidates, not commitments.
 
-## Candidate v0.2 work
+## Unscheduled candidates
 
 - Add a first-class reconciliation record for contradictory applicable receipts.
 - Add parity tests between JSON Schemas and every equivalent Python validation path.

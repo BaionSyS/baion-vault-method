@@ -38,11 +38,11 @@ unaffected.
   (missing review, missing reference, candidate byte mismatch, active receipt
   conflict, review byte mismatch), four human-judgment scenarios, and a
   checker-escape challenge with a public four-class ruling model and Hall of
-  Catches. Entry point: `./lab/start.sh`. Governing specification:
-  `BAION_VAULT_LAB_V1_REFINED_BUILD_SPEC` v0.3.0, 2026-07-16, SHA-256
-  `2afb782d8607e8db0c795b0b57fe0a42ad8182c266a58124efba0362aee7c143`
-  (operator-sealed vault record; quoted contract sections are reproduced in
-  `lab/README.md`).
+  Catches. Entry point: `./lab/start.sh`. A guided run opens by stating that
+  the records are fictional and that the checker tests structural conformance
+  rather than truth, and it closes with a bounded PASS claim only when every
+  fixture expectation holds. Those opening and closing checks are locked by
+  [`tests/test_lab.py`](tests/test_lab.py).
 - Fail-closed guided runner: guided mode and `--check` share one assertion
   path; any expectation drift (wrong diagnostic codes, findings on a fixed
   vault, substituted checker) exits nonzero and suppresses the final bounded
@@ -58,9 +58,11 @@ unaffected.
   `bvm-lint --version`, `CITATION.cff`) names what ships from the repository.
   The method version (`SPEC.md`, `templates/vault.toml`,
   `examples/tutorial-vault/vault.toml`) names the specification contract and
-  remains **0.1.0** — the method is unchanged in this release; `SPEC.md`,
-  `src/`, and `schemas/` are byte-identical to v0.1.0 except for the SPEC.md
-  status line. `scripts/check_version_parity.py` now enforces the two tracks
+  remains **0.1.0** — the method contract is unchanged in this release.
+  Compared with v0.1.0, the specification status line in `SPEC.md` and the
+  package version in `src/bvm_lint/__init__.py` changed. The schema files
+  and the remaining checker source were identical.
+  `scripts/check_version_parity.py` now enforces the two tracks
   separately and pins the method to the `0.1.x` series the checker accepts
   (BVM002 contract). The previous single-string parity made a correct v0.2.0
   release impossible: bumping `method_version` past `0.1.x` causes `bvm-lint`

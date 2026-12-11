@@ -4,7 +4,7 @@ Profiles help adopters use the smallest adequate method.
 
 ## Profile A — Solo human plus AI
 
-Use `WORKING`, `CANON`, `ARCHIVE`, receipts, one exact-byte separate review, frozen candidates, retractions, and `INDEX.json`. Run the checker locally and in CI.
+Use `vault.toml`, `INDEX.json`, `INBOX/`, `WORKING/`, `CANON/`, `RECEIPTS/`, `RETRACTIONS/`, `HANDOFFS/`, and `ARCHIVE/`, plus one exact-byte separate review, frozen candidates, and retractions. `INBOX/` and `HANDOFFS/` can be empty. Run the checker locally and in CI. The complete starter tree is the [Quickstart vault layout](../QUICKSTART.md#3-start-a-vault).
 
 ## Profile B — Small research or engineering team
 

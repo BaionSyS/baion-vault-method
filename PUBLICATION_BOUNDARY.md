@@ -17,6 +17,7 @@ This repository was authored as a clean public reference implementation. It is n
 - Unpublished technical subject matter and protected implementation details.
 - Filed or draft intellectual-property content not independently published or licensed here.
 - Claims that require a private artifact for a public reader to verify.
+- Sealed private build records, including citations of their titles, dates, versions, digests, contract quotations, internal gate numbers, or dated internal reviews. Describe public checks in this repository and point to the tests that lock them.
 
 ## Fresh-authorship rule
 

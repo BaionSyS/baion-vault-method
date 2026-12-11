@@ -1,5 +1,7 @@
 # Publishing v0.1.0
 
+**Historical checklist.** The steps below record the first public release. They are not the current publication procedure. Package publication now runs through [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+
 This file is an operator checklist for the first public release. The important boundary is simple: publish this freshly authored repository, not a copy or redaction of a private operating vault.
 
 ## Suggested GitHub settings

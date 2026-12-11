@@ -11,7 +11,7 @@ a catch is not closed until the regression fixture exists.
 
 | # | Catch | Class | Reported by | Ruling | Fix |
 |---|---|---|---|---|---|
-| — | *No verified catches yet. The checker's record is clean so far — which is a statement about the attempts, not a guarantee. Be the first row.* | | | | |
+| — | No formal challenge rulings are recorded here yet. Documented defects are listed in [CHANGELOG.md](../../CHANGELOG.md). Closed issue [#2](https://github.com/BaionSyS/baion-vault-method/issues/2) records a confirmed defect without a formal challenge ruling. | | | | |
 
 ## Near-misses worth reading
 

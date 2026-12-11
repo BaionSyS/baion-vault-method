@@ -2,7 +2,7 @@
 
 ## Supported version
 
-After publication, the latest tagged release is the supported public version. Until then, the release-candidate branch is pre-release material.
+The latest tagged release is supported.
 
 ## Reporting
 

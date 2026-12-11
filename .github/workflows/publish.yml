@@ -1,10 +1,6 @@
 name: publish
 
-# Publishes the package to PyPI via Trusted Publishing (OIDC) — no long-lived
-# token exists anywhere. PyPI trusts this exact repository + workflow file +
-# environment, configured on pypi.org by the project owner. The `pypi`
-# environment carries a required-reviewer rule so every upload needs an
-# explicit human approval even after the release is cut.
+# This workflow uses PyPI Trusted Publishing. Configure and verify required reviewers in the GitHub `pypi` environment.
 
 on:
   release:
