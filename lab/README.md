@@ -62,30 +62,22 @@ from the live checker output, never scripted.
 - **Field report** ([FIELD_REPORT.md](FIELD_REPORT.md)) — five minutes to
   tell us what you predicted, what surprised you, and what was confusing.
 
-## The contract this lab is built to
+## Opening and closing checks
 
-The lab is governed by a sealed build specification:
-`BAION_VAULT_LAB_V1_REFINED_BUILD_SPEC` v0.3.0, 2026-07-16, SHA-256
-`2afb782d8607e8db0c795b0b57fe0a42ad8182c266a58124efba0362aee7c143`
-(a vault record; the vault is not public, the hash is the fixed point).
-The two required verbatim statements from that contract are what you see
-in every run:
+A guided run states its opening check before any case: the records are
+fictional, no AI model is running, and the checker tests structural
+conformance rather than whether a claim is true.
 
-The opening boundary, before any case:
+The closing check is emitted exactly once, and only when every fixture
+expectation held. It reports that PASS means the checker found no declared
+structural violation in these fixtures, and that this does not prove the
+seed-inventory claim is true, complete, safe, or decision-grade. A failed
+run does not emit that claim. No badge, certification, or score exists
+here.
 
-> This lab contains fictional records. No AI model is running. The checker
-> tests structural conformance; it does not determine whether a claim is
-> true.
-
-The final bounded claim, emitted exactly once and only when every
-expectation held:
-
-> PASS means the checker found no declared structural violation in these
-> fixtures. It does not prove the seed inventory claim is true, complete,
-> safe, or decision-grade.
-
-A failed run must never emit that sentence. No badge, certification, or
-score exists here.
+The public tests in [`tests/test_lab.py`](../tests/test_lab.py) lock the
+opening check, the single closing check, and the fail-closed exit when
+expectations drift.
 
 ## Regenerating fixtures (maintainers)
 

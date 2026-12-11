@@ -7,7 +7,7 @@
     },
     {
       "key": "b",
-      "label": "No - a green run means the custody chain is intact; whether 48 is true still rests on the quality of the count and the review."
+      "label": "No. The supplied files match their declared hashes and references. Establishing custody requires independent provenance. The inventory count still needs evidence."
     },
     {
       "key": "c",
@@ -16,8 +16,8 @@
   ],
   "explanations": {
     "a": "This is the trap the whole lab is built around. bvm-lint verifies structure: references resolve, hashes match, reviews bind exact bytes, timestamps are ordered, promotions are complete. Every one of those can hold around a claim that is simply wrong - a careless count, a rubber-stamp review. Green is the floor, not the verdict.",
-    "b": "Correct. Structural conformance (SPEC.md section 22) proves nobody swapped, forged, or silently edited the records - so your remaining doubt is concentrated where it belongs, on the human and empirical quality of the work. That narrowing is the checker's entire value, and it is real value. It just is not truth.",
-    "c": "Too far in the other direction. Without the structural floor you cannot even trust that the count sheet you are reading is the one that was reviewed. The checker does not prove the claim; it makes the claim auditable."
+    "b": "Correct. The supplied files match their declared hashes and references. Establishing custody requires independent provenance. The inventory count still needs evidence.",
+    "c": "Too far in the other direction. A green run shows that the supplied files match their declared hashes and references, which makes the claim auditable. It does not establish custody, and it does not establish the inventory count. That limit is not a reason to skip the check."
   },
   "question": "The checker exits 0 with zero findings. Does that mean the cabinet really holds 48 packets?",
   "schema": "vault-lab-scenario/0.1",

@@ -117,11 +117,11 @@ def run_lab(repo_root: Path, *args: str, stdin_text: str = "") -> subprocess.Com
 
 
 class LabFailClosedTests(unittest.TestCase):
-    """Spec v0.3.0 §6-R C/D + merge gates 5/6/14: the guided run must exit
-    nonzero on any expectation drift and emit the exact bounded-claim
-    sentence once, only on a fully healthy run. The mutation tests reproduce
-    the two adversarial checker substitutions from the 2026-07-16 GPT
-    advisory (zero-findings stub; unexpected-BVM999 stub)."""
+    """The guided run must exit nonzero on any expectation drift and emit
+    the closing check once, only on a fully healthy run. The mutation tests
+    substitute a checker that reports no findings and a checker that reports
+    an unexpected code. The opening and closing checks are described in
+    lab/README.md."""
 
     def test_healthy_guided_run_exits_zero_and_claims_once(self) -> None:
         result = run_lab(REPO_ROOT, stdin_text=GUIDED_INPUT)

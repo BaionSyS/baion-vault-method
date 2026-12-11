@@ -12,22 +12,9 @@
 
 Two versions, on purpose: the **release version** (0.3.0) names what ships from this repository — checker, lab, docs. The **method version** (0.1.1) names the specification contract in [`SPEC.md`](SPEC.md) that vaults declare conformance to via `method_version`. This release tightens the checker and adds one normative sentence to the contract (`vault.toml` carries no undeclared keys); vaults declaring any `0.1.x` remain in-series.
 
-**Break it. Fix it. Try to beat it:** run [`lab/start.sh`](lab/README.md) — the Vault Lab, a five-case guided falsification run against the real checker.
-
 BAION Vault Method (BVM) is a reference methodology for maintaining trustworthy project state when humans and AI agents work in the same file-based environment. It separates proposed work from accepted claims, requires addressable evidence before promotion, preserves corrections without erasing history, and ships an executable checker so structural conformance is a command rather than a feeling.
 
-BVM is **not** a consciousness claim, an AI-safety certification, a substitute for domain expertise, or a universal knowledge-management standard. Method v0.1.1 is a bounded reference method with a bounded checker.
-
-## Try to break it — the Vault Lab
-
-The fastest way to understand the method is to watch it fail. The
-[Vault Lab](lab/README.md) walks you through five small vaults that each
-violate one MUST — you predict the diagnostic, watch the real checker
-catch it, study the exact repair diff, and watch it pass. Four judgment
-scenarios then cover what the checker *cannot* decide, and the
-[challenge](lab/challenge/README.md) invites you to construct a vault that
-violates a SPEC.md MUST while `bvm-lint --strict` stays green — verified
-catches are credited in the Hall of Catches.
+[Run the Vault Lab to see five failures and their repairs](lab/README.md).
 
 ```bash
 lab/start.sh          # guided run, 15-25 minutes
@@ -185,7 +172,8 @@ Private paths, identities, unpublished subject matter, and protected implementat
 
 For a solo human working with one or more AI agents, begin with:
 
-- `WORKING`, `CANON`, `RECEIPTS`, `RETRACTIONS`, `ARCHIVE`, and `INDEX.json`;
+- `vault.toml`, `INDEX.json`, `INBOX/`, `WORKING/`, `CANON/`, `RECEIPTS/`, `RETRACTIONS/`, `HANDOFFS/`, and `ARCHIVE/`;
+- `INBOX/` and `HANDOFFS/` can be empty;
 - at least one evidence receipt and one separate, exact-byte review for canon promotion;
 - a frozen candidate, receipt-hash manifest, and exact-byte promotion receipt;
 - a positive control for every declared negative result;
@@ -193,6 +181,8 @@ For a solo human working with one or more AI agents, begin with:
 - `bvm-lint --strict` in CI.
 
 Add richer receipt types and handoff discipline when the work needs them. Complexity that is not enforced is ceremony.
+
+The complete starter tree is the [Quickstart vault layout](QUICKSTART.md#3-start-a-vault).
 
 ## Maturity and naming
 

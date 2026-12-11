@@ -60,9 +60,8 @@ FICTION_FORBIDDEN = re.compile(
 
 RULE = "-" * 72
 
-# Spec-required exact wording (refined build spec v0.3.0 §6-R A and D):
-# the boundary opens every guided run; the bounded claim ends a run exactly
-# once, and only when every expectation held.
+# Opening check printed before any case, and closing check printed once,
+# only when every expectation held. tests/test_lab.py locks both.
 BOUNDARY_STATEMENT = (
     "This lab contains fictional records. No AI model is running. The\n"
     "checker tests structural conformance; it does not determine whether\n"
@@ -119,7 +118,7 @@ def vault_diff(broken: Path, fixed: Path) -> list[str]:
 
 # ---------------------------------------------------------------------------
 # shared result assertions — the ONE path both --check and guided mode use
-# to decide whether the lab's expectations held (spec v0.3.0 §6-R C)
+# to decide whether the lab's expectations held
 # ---------------------------------------------------------------------------
 
 def broken_drift(case_id: str, expected: dict, codes: list[str],
@@ -295,8 +294,8 @@ def guided_case(case_id: str, problems: list[str]) -> None:
     codes, lines, _ = run_checker(broken)
     for line in lines:
         print(f"  {line}")
-    # The narrated verdict is computed from the actual result vs EXPECTED —
-    # never asserted (spec v0.3.0 §6-R B3): drift is reported, not papered over.
+    # The narrated verdict is computed from the actual result vs EXPECTED.
+    # Drift is reported from the live result, not papered over.
     drift = broken_drift(case_id, expected, codes, lines)
     if drift:
         problems.extend(drift)
@@ -368,7 +367,7 @@ bvm-lint — nothing here is mocked.
 Then four judgment scenarios cover what the checker can NOT decide for
 you, and the challenge invites you to break the method yourself.
 """)
-    # Fail-closed pre-flight (spec v0.3.0 §6-R C): every case pair is asserted
+    # Fail-closed pre-flight: every case pair is asserted
     # through the same path --check uses BEFORE any narration, so an early
     # quit can never convert expectation drift into a zero exit.
     problems: list[str] = []

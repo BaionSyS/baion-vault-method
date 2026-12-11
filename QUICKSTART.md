@@ -22,7 +22,7 @@ For machine-readable output:
 bvm-lint examples/tutorial-vault --json
 ```
 
-Run the executable evidence sources as well:
+You can invoke the tutorial probe directly. `./verify_repo.sh` runs this probe as well; you do not have to run the full repository check first.
 
 ```bash
 python examples/tutorial-vault/WORKING/tools/run_probe.py --check
