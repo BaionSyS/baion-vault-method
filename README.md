@@ -14,6 +14,12 @@ Two versions, on purpose: the **release version** (0.3.0) names what ships from 
 
 BAION Vault Method (BVM) is a reference methodology for maintaining trustworthy project state when humans and AI agents work in the same file-based environment. It separates proposed work from accepted claims, requires addressable evidence before promotion, preserves corrections without erasing history, and ships an executable checker so structural conformance is a command rather than a feeling.
 
+## How BAION operates with AI workers
+
+BAION gives each AI worker a scoped job and a place to draft. The worker returns the proposed change with receipts that show what it checked and what remains open. A separate reviewer checks the exact candidate before an authorized decision accepts it. If the evidence changes, BAION records the correction and keeps the earlier version available for review.
+
+The [operating method overview](docs/baion-operating-method.md) describes the principles and the current evidence for BAION's worker controls. The detailed implementation pack is available to license at [baion.dev](https://baion.dev).
+
 [Run the Vault Lab to see five failures and their repairs](lab/README.md).
 
 ```bash
